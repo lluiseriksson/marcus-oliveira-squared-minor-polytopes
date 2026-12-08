@@ -77,7 +77,46 @@ def verify_tao_S6_and_Z2():
                 assert nsq == 3, f"Expected norm^2=3 at {I}, {J}, got {nsq}"
                 nonzero_cnt += 1
     assert zero_cnt == 45 and nonzero_cnt == 180
-    return {"z2_count": zero_cnt, "nonzero_count": nonzero_cnt, "nonzero_minor_sq": sp.Rational(1, 12)}
+
+    # Full 720-element verification that Z_2(S_6) induces an outer automorphism Phi in Out(S_6)
+    z2_rows = {I: frozenset(J for J in idx2 if (I, J) in z2_set) for I in idx2}
+    assert len(set(z2_rows.values())) == 15, "Z_2 rows not distinct"
+
+    def perm_duad(p, pair):
+        a, b = p[pair[0]], p[pair[1]]
+        return (a, b) if a < b else (b, a)
+
+    col_sig_to_tau = {}
+    for tau in itertools.permutations(range(6)):
+        sig = tuple(frozenset(perm_duad(tau, J) for J in z2_rows[I]) for I in idx2)
+        assert sig not in col_sig_to_tau
+        col_sig_to_tau[sig] = tau
+
+    phi_map = {}
+    for sigma in itertools.permutations(range(6)):
+        sig = tuple(z2_rows[perm_duad(sigma, I)] for I in idx2)
+        assert sig in col_sig_to_tau
+        phi_map[sigma] = col_sig_to_tau[sig]
+
+    assert len(set(phi_map.values())) == 720
+    tau01 = (1, 0, 2, 3, 4, 5)
+    cyc6 = (1, 2, 3, 4, 5, 0)
+    assert phi_map[tau01] == (1, 0, 3, 2, 5, 4)  # triple transposition: outer automorphism!
+    assert phi_map[cyc6] == (3, 1, 4, 0, 5, 2)
+
+    def comp(p, q):
+        return tuple(p[q[i]] for i in range(6))
+
+    for g in (tau01, cyc6):
+        for s in phi_map:
+            assert phi_map[comp(g, s)] == comp(phi_map[g], phi_map[s])
+
+    return {
+        "z2_count": zero_cnt,
+        "nonzero_count": nonzero_cnt,
+        "nonzero_minor_sq": sp.Rational(1, 12),
+        "out_s6_verified": 720,
+    }
 
 
 # =====================================================================
@@ -232,6 +271,8 @@ def verify_spin6_su4_projector():
         assert S6p == -sp.eye(6)
 
     # Exact rank-10 orthogonal projector Pi_10 = (5/32) I_100 - (1/2) K_sym
+    for Ap in A10:
+        assert Ap == Ap.T, "A10[p] must be symmetric"
     K_sym = sp.zeros(100, 100)
     for p in range(15):
         for q in range(15):
@@ -242,34 +283,129 @@ def verify_spin6_su4_projector():
     assert Pi10 == Pi10.T
     assert Pi10 * Pi10 == Pi10
     assert sp.trace(Pi10) == 10
+    expected_entries = {
+        sp.Rational(-1, 2), sp.Rational(-1, 4), sp.Integer(0),
+        sp.Rational(1, 4), sp.Rational(1, 2),
+    }
+    assert set(Pi10) == expected_entries
 
-    # Verify exact 10-coordinate identity F_Z2(O(W)) = 5 - 2 * ||q(W)||^2 on an exact rational/Gaussian SU(4) test matrix
-    # W = diag(e^{i pi/4}, e^{i pi/4}, e^{-i pi/4}, e^{-i pi/4}) = diag((1+i)/sqrt(2), (1+i)/sqrt(2), (1-i)/sqrt(2), (1-i)/sqrt(2))
+    # Exact symbolic verification of C_2(pi(W))_{pq} = (1/4)Tr(H_p Wbar H_q W^T) = eps_p*eps_q*(1/4)Tr(H_p W H_q W^*)
+    eps_H = [sp.Integer(1) if Hp.T == Hp else sp.Integer(-1) for Hp in H_list]
+    for Hp, e in zip(H_list, eps_H):
+        assert Hp.T == e * Hp
+    c35, s45 = sp.Rational(3, 5), sp.Rational(4, 5)
+    W1 = sp.Matrix([[c35, -s45, 0, 0], [s45, c35, 0, 0], [0, 0, I * c35, -s45], [0, 0, s45, -I * c35]])
+    W2 = sp.Matrix([[c35, 0, -I * s45, 0], [0, c35, 0, s45], [-I * s45, 0, c35, 0], [0, -s45, 0, c35]])
+    W_gen = sp.simplify(W1 * W2)
+    assert sp.simplify(W_gen.H * W_gen) == sp.eye(4) and sp.simplify(W_gen.det()) == 1
+    O_gen = sp.Matrix(6, 6, lambda j, k: sp.simplify(sp.Rational(1, 2) * (Bs[j].H * W_gen * Bs[k] * W_gen.T).trace()))
+    assert sp.simplify(O_gen.T * O_gen) == sp.eye(6) and sp.simplify(O_gen.det()) == 1
+    for p, Ip in enumerate(idx2):
+        for q, Jq in enumerate(idx2):
+            c2_pq = sp.simplify(O_gen.extract(Ip, Jq).det())
+            t_bar = sp.simplify(sp.Rational(1, 4) * (H_list[p] * W_gen.conjugate() * H_list[q] * W_gen.T).trace())
+            t_std = sp.simplify(eps_H[p] * eps_H[q] * sp.Rational(1, 4) * (H_list[p] * W_gen * H_list[q] * W_gen.H).trace())
+            assert c2_pq == t_bar and t_bar == t_std
+
+    # Explicit 10 orthonormal eigenmodes U10 (100x10) of Pi10 matching q_0(W),...,q_9(W) identically in Q(sqrt(2))[W_ij]
+    sym_pairs = [(0, 0), (1, 1), (2, 2), (3, 3), (0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]
+    W_sym = sp.Matrix(4, 4, lambda r, c: sp.Symbol(f"w{r}{c}"))
+    V10_sym = sp.expand(U_sym.H * TensorProduct(W_sym, W_sym) * U_sym)
+    vec_col_sym = sp.Matrix(100, 1, lambda k, _: V10_sym[k % 10, k // 10])
+
+    def q_forms(M):
+        A, B_, C, D = M[:2, :2], M[:2, 2:], M[2:, :2], M[2:, 2:]
+        def q0123(X):
+            return [
+                (X[0, 0] * X[0, 2] + X[1, 0] * X[1, 2] + X[2, 1] * X[2, 3] + X[3, 1] * X[3, 3]) * inv_s2,
+                (X[0, 0] * X[0, 3] - X[1, 0] * X[1, 3] - X[2, 1] * X[2, 2] + X[3, 1] * X[3, 2]) * inv_s2,
+                (X[0, 1] * X[0, 2] - X[1, 1] * X[1, 2] - X[2, 0] * X[2, 3] + X[3, 0] * X[3, 3]) * inv_s2,
+                (X[0, 1] * X[0, 3] + X[1, 1] * X[1, 3] + X[2, 0] * X[2, 2] + X[3, 0] * X[3, 2]) * inv_s2,
+            ]
+        q4 = ((A[0, 0] * A[1, 1] + A[0, 1] * A[1, 0]) - (D[0, 0] * D[1, 1] + D[0, 1] * D[1, 0])) * inv_s2
+        q5 = ((B_[0, 0] * B_[1, 1] + B_[0, 1] * B_[1, 0]) - (C[0, 0] * C[1, 1] + C[0, 1] * C[1, 0])) * inv_s2
+        return q0123(M) + [q4, q5] + q0123(M.T)
+
+    qs_sym = [sp.expand(q) for q in q_forms(W_sym)]
+    half = sp.Rational(1, 2)
+    sp_idx = {pair: idx for idx, pair in enumerate(sym_pairs)}
+
+    def mk_u(entries):
+        v = sp.zeros(100, 1)
+        for rp, cp, val in entries:
+            v[sp_idx[cp] * 10 + sp_idx[rp]] = val
+        return v
+
+    u_specs = [
+        [((0, 0), (0, 2), half), ((1, 1), (0, 2), half), ((2, 2), (1, 3), half), ((3, 3), (1, 3), half)],
+        [((0, 0), (0, 3), half), ((1, 1), (0, 3), -half), ((2, 2), (1, 2), -half), ((3, 3), (1, 2), half)],
+        [((0, 0), (1, 2), half), ((1, 1), (1, 2), -half), ((2, 2), (0, 3), -half), ((3, 3), (0, 3), half)],
+        [((0, 0), (1, 3), half), ((1, 1), (1, 3), half), ((2, 2), (0, 2), half), ((3, 3), (0, 2), half)],
+        [((0, 1), (0, 1), inv_s2), ((2, 3), (2, 3), -inv_s2)],
+        [((0, 1), (2, 3), inv_s2), ((2, 3), (0, 1), -inv_s2)],
+        [((0, 2), (0, 0), half), ((0, 2), (1, 1), half), ((1, 3), (2, 2), half), ((1, 3), (3, 3), half)],
+        [((0, 3), (0, 0), half), ((0, 3), (1, 1), -half), ((1, 2), (2, 2), -half), ((1, 2), (3, 3), half)],
+        [((1, 2), (0, 0), half), ((1, 2), (1, 1), -half), ((0, 3), (2, 2), -half), ((0, 3), (3, 3), half)],
+        [((1, 3), (0, 0), half), ((1, 3), (1, 1), half), ((0, 2), (2, 2), half), ((0, 2), (3, 3), half)],
+    ]
+    U10 = sp.Matrix.hstack(*[mk_u(spec) for spec in u_specs])
+    assert sp.simplify(U10.T * U10) == sp.eye(10)
+    assert sp.simplify(U10 * U10.T - Pi10) == sp.zeros(100, 100)
+    proj_sym = U10.T * vec_col_sym
+    for r in range(10):
+        assert sp.expand(proj_sym[r] - qs_sym[r]) == 0
+
+    # Verify exact extremal evaluations on W_min and I_4 using column-major vectorization
     ep = (sp.Integer(1) + I) * inv_s2
     em = (sp.Integer(1) - I) * inv_s2
     W_min = sp.diag(ep, ep, em, em)
     assert sp.simplify(W_min.H * W_min) == sp.eye(4)
     assert sp.simplify(W_min.det()) == 1
     V10_min = sp.simplify(U_sym.H * TensorProduct(W_min, W_min) * U_sym)
-    vec_V10 = sp.Matrix(100, 1, lambda k, _: V10_min[k // 10, k % 10])
+    vec_V10 = sp.Matrix(100, 1, lambda k, _: V10_min[k % 10, k // 10])
     norm_sq_min = sp.simplify((vec_V10.H * Pi10 * vec_V10)[0, 0])
     assert norm_sq_min == 2
-    # And on W = I_4:
-    vec_I10 = sp.Matrix(100, 1, lambda k, _: sp.Integer(1) if k // 10 == k % 10 else sp.Integer(0))
+    vec_I10 = sp.Matrix(100, 1, lambda k, _: sp.Integer(1) if k % 10 == k // 10 else sp.Integer(0))
     norm_sq_I = sp.simplify((vec_I10.H * Pi10 * vec_I10)[0, 0])
     assert norm_sq_I == 0
-    return {"comm_pairs": comm_cnt, "Pi10_rank": 10, "F_Z2_I4": 5, "F_Z2_Wmin": 1}
+    return {
+        "comm_pairs": comm_cnt,
+        "Pi10_rank": 10,
+        "F_Z2_I4": 5,
+        "F_Z2_Wmin": 1,
+        "symbolic_q_verified": True,
+    }
 
 
 # =====================================================================
 # 4. EXACT STRICT SEPARATION M_4 ⊊ conv(O_4) (THEOREM 3)
 # =====================================================================
 def verify_M4_strict_separation():
-    # 4-term facet holds for all 24 permutations in S_4
-    for p in itertools.permutations(range(4)):
+    # 4-term simplicial facet holds for all 24 permutations in S_4 (exact dim(M_4) = 13, tight affine rank = 12)
+    perms4 = list(itertools.permutations(range(4)))
+    pairs4 = list(itertools.combinations(range(4), 2))
+    tight_perms = []
+    for p in perms4:
         lhs = 1 if {p[0], p[3]} == {0, 1} else 0
         rhs = (1 if p[2] == 2 else 0) + (1 if p[3] == 1 else 0) + (1 if {p[0], p[2]} == {1, 3} else 0)
         assert lhs <= rhs
+        if lhs == rhs:
+            tight_perms.append(p)
+    assert len(tight_perms) == 13
+
+    def mvec4_homog(p):
+        row = [sp.Integer(1)]
+        for i in range(4):
+            for j in range(4):
+                row.append(sp.Integer(1 if p[i] == j else 0))
+        for I in pairs4:
+            for J in pairs4:
+                row.append(sp.Integer(1 if {p[I[0]], p[I[1]]} == set(J) else 0))
+        return row
+
+    rank_all = sp.Matrix([mvec4_homog(p) for p in perms4]).rank()
+    rank_tight = sp.Matrix([mvec4_homog(p) for p in tight_perms]).rank()
+    assert rank_all == 14 and rank_tight == 13  # dim(M_4) = 13, tight face dim = 12 (simplicial facet!)
 
     # Denominator-5 rational SO(4) witness O_4
     O4 = sp.Rational(1, 5) * sp.Matrix([
@@ -318,22 +454,26 @@ def verify_universal_dft_measures():
                 rhs = sp.Rational(1, 8) * sum(1 for p in f4_perms if {p[i] for i in I} == set(J))
                 assert lhs == rhs
 
-    # 5c. F_5 (20 AGL(1, F_5) permutations over exact Q(sqrt(5)), all 125 equations)
-    s5 = sp.sqrt(5)
-    w_g1 = (sp.Integer(5) - s5) * sp.Rational(1, 100)
-    w_g2 = (sp.Integer(5) + s5) * sp.Rational(1, 100)
+    # 5c. F_5 (20 AGL(1, F_5) permutations verified DIRECTLY in cyclotomic field Q[z]/(Phi_5(z)), all 125 equations)
+    z = sp.Symbol("z")
+    phi5 = z ** 4 + z ** 3 + z ** 2 + z + 1
+    s5_cyc = 2 * (z + z ** 4) + 1
+    assert sp.rem(sp.expand(s5_cyc ** 2 - 5), phi5, z) == 0
+    w_g1 = (sp.Integer(5) - s5_cyc) * sp.Rational(1, 100)
+    w_g2 = (sp.Integer(5) + s5_cyc) * sp.Rational(1, 100)
     agl5 = [(a, b, tuple((a * x + b) % 5 for x in range(5))) for a in range(1, 5) for b in range(5)]
-    assert sp.simplify(sum(w_g1 if a in (1, 4) else w_g2 for a, _, _ in agl5)) == 1
+    assert sp.rem(sp.expand(sum(w_g1 if a in (1, 4) else w_g2 for a, _, _ in agl5) - 1), phi5, z) == 0
     for i in range(5):
         for j in range(5):
-            rhs = sp.simplify(sum((w_g1 if a in (1, 4) else w_g2) for a, _, p in agl5 if p[i] == j))
+            rhs = sp.rem(sp.expand(sum((w_g1 if a in (1, 4) else w_g2) for a, _, p in agl5 if p[i] == j)), phi5, z)
             assert rhs == sp.Rational(1, 5)
     for I in itertools.combinations(range(5), 2):
         for J in itertools.combinations(range(5), 2):
-            d = ((I[1] - I[0]) * (J[1] - J[0])) % 5
-            lhs = (sp.Integer(5) - s5) * sp.Rational(1, 50) if d in (1, 4) else (sp.Integer(5) + s5) * sp.Rational(1, 50)
-            rhs = sp.simplify(sum((w_g1 if a in (1, 4) else w_g2) for a, _, p in agl5 if {p[x] for x in I} == set(J)))
-            assert sp.simplify(lhs - rhs) == 0
+            det_z = z ** ((I[0] * J[0] + I[1] * J[1]) % 5) - z ** ((I[0] * J[1] + I[1] * J[0]) % 5)
+            det_conj = z ** ((4 * (I[0] * J[0] + I[1] * J[1])) % 5) - z ** ((4 * (I[0] * J[1] + I[1] * J[0])) % 5)
+            lhs = sp.rem(sp.expand(det_z * det_conj), phi5, z) * sp.Rational(1, 25)
+            rhs = sp.rem(sp.expand(sum((w_g1 if a in (1, 4) else w_g2) for a, _, p in agl5 if {p[x] for x in I} == set(J))), phi5, z)
+            assert sp.rem(sp.expand(lhs - rhs), phi5, z) == 0
 
     # 5d. F_6 (54 permutations in 3 (D_6 x D_6)-orbits, weights 1/72, 1/48, 1/72, all 661 equations!)
     def d6_orbit(rep):

@@ -58,18 +58,18 @@ Exact $\Spin(6) \cong \SU(4)$ Spectral Projector Decomposition, and Universal DF
 
 \begin{abstract}
 Let $m(U) = \bigl(|\det U[I,J]|^2\bigr)_{1 \le k \le n-1,\, |I|=|J|=k}$ denote the full vector of squared minor moduli of a unitary matrix $U \in U(n)$, which governs the determinant $\det(A + U B U^*)$ linearly in the Marcus--de Oliveira conjecture (1973/1982). Define the permutation squared-minor polytope $\Mpoly_n := \conv\{m(P_\sigma) : \sigma \in S_n\}$, the real orthogonal hull $\conv(\Oset_n) := \conv\{m(O) : O \in O(n)\}$, and the unitary hull $\conv(\Uset_n) := \conv\{m(U) : U \in U(n)\}$.
-While Birkhoff--von Neumann and Jacobi complementarity yield $\Mpoly_n = \conv(\Oset_n) = \conv(\Uset_n)$ for $n \le 3$, and Dongzhe Zheng's recent breakthrough for $n = 4$ (October 2026) relies critically on the inclusion $\Uset_4 \subseteq \conv(\Oset_4)$, we establish the complete structural phase diagram for higher dimensions through four main theorems:
+While Birkhoff--von Neumann and Jacobi complementarity yield $\Mpoly_n = \conv(\Oset_n) = \conv(\Uset_n)$ for $n \le 3$, and Dongzhe Zheng's recent preprint for $n = 4$ (October 2026) relies critically on the inclusion $\Uset_4 \subseteq \conv(\Oset_4)$, we establish the higher-dimensional structure of~\eqref{eq:hierarchy} (with the $n=5$ threshold open) through four main theorems:
 \begin{enumerate}
 \item \textbf{Unconditional Refutation of Orthogonal Hull Lifting for All $n \ge 6$:} For every $n \ge 6$, $\Uset_n \not\subseteq \conv(\Oset_n)$, already at order-$2$ minors alone: $m_2(S_6) \notin \conv\{m_2(O) : O \in O(6)\}$, where $S_6 \in U(6)$ is Tao's isolated $6 \times 6$ complex Hadamard matrix (2004). The separating functional $F_{Z_2}(U) := \sum_{(I,J)\in Z_2(S_6)} |\det U[I,J]|^2$ sums over the $45$ zero $2\times 2$ minors of $S_6$, which form the exact duad--syntheme incidence graph of Sylvester's outer automorphism $\Phi \in \Out(S_6)$. We prove over \emph{any} formally real field (in particular $\R$) that no orthogonal matrix $O \in O(6)$ vanishes on $Z_2(S_6)$: support-level orthogonality forces full support (eliminating the unique $36$-element orbit of arrowhead supports), after which a $25$-equation cyclotomic chain forces $y^3 = 1 \implies y = 1 \implies \rank(O) = 1$, a contradiction. Block embedding $S_6 \oplus I_{n-6}$ lifts the refutation to all $n \ge 6$.
-\item \textbf{Exact $\Spin(6) \cong \SU(4)$ Spectral Projector Identity:} Under $\Lambda^2(\R^6) \cong \mathfrak{su}(4)$, the $15$ duads map to the $15$ two-qubit Pauli operators and the $15$ rows of $Z_2(S_6)$ are exact maximal commuting stabilizer triples of $\mathrm{GQ}(2,2)$ ($45/45$ commuting pairs). Splitting $\C^4 \otimes \C^4 = \Sym^2(\C^4) \oplus \Lambda^2(\C^4)$ collapses the $\Lambda^2$ sector to the constant $15/8$, while the $100\times 100$ symmetric-sector operator has exact two-eigenvalue spectrum $\{-9/5^{(10)}, +1/5^{(90)}\}$, giving the exact identity
+\item \textbf{Exact $\Spin(6) \cong \SU(4)$ Spectral Projector Identity:} Under $\Lambda^2(\R^6) \cong \mathfrak{su}(4)$, the $15$ duads map to the $15$ two-qubit Pauli operators and the $15$ rows of $Z_2(S_6)$ are exact maximal commuting stabilizer triples of $\mathrm{GQ}(2,2)$ ($45/45$ commuting pairs). Splitting $\C^4 \otimes \C^4 = \Sym^2(\C^4) \oplus \Lambda^2(\C^4)$ collapses the $\Lambda^2$ sector to the constant $15/8$, while the $100\times 100$ symmetric-sector operator $\mathcal{K}_{\mathrm{sym}} = \frac{5}{16}I_{100} - 2\Pi_{10}$ has exact two-eigenvalue spectrum $\{-27/16^{(10)}, +5/16^{(90)}\}$ (trace $45/4$), giving the exact identity
 \[
-F_{Z_2}(O(W)) \;=\; 5 - 2\,\bigl\|\Pi_{10}\vecop(\Sym^2 W)\bigr\|_F^2 \;\le\; 5 \qquad (\forall W \in \SU(4)),
+F_{Z_2}(O(W)) \;=\; 5 - 2\,\bigl\|\Pi_{10}\vecop(\Sym^2 W)\bigr\|_F^2 \;=\; 5 - 2\sum_{r=0}^9 |q_r(W)|^2 \;\le\; 5 \qquad (\forall W \in \SU(4)),
 \]
-where $\Pi_{10}$ is a rank-$10$ rational orthogonal projector. Over all $720$ permutations $\sigma \in S_6$, $F_{Z_2}(P_\sigma) \in \{1, 5\}$ ($360$ each), and global Riemannian search suggests the sharp real floor $\min_{O \in O(6)} F_{Z_2}(O) = 1$.
-\item \textbf{Strict Permutation-Orthogonal Separation for All $n \ge 4$:} Every $v \in \Mpoly_4$ satisfies the $4$-term facet $m_2[\{0,3\},\{0,1\}] \le m_1[2,2] + m_1[3,1] + m_2[\{0,2\},\{1,3\}]$, whereas an explicit denominator-$5$ matrix $O_4 \in \SO(4) \cap \tfrac{1}{5}\Z^{4\times 4}$ violates it by $+14/625 > 0$, proving $\Mpoly_n \subsetneq \conv(\Oset_n)$ for all $n \ge 4$.
-\item \textbf{Universal Eigenvalue-Independent DFT Permutation Measures:} Despite these obstructions, the discrete Fourier matrices $F_4, F_5, F_6$ (and the real Hadamard $H_4 = I_4 - \tfrac{1}{2}J_4$) lie in $\Mpoly_n$ simultaneously across \emph{all} minor orders $k = 1,\dots,n-1$, with explicit exact probability measures supported on $8$, $20$ (affine $\AGL(1,\F_5)$ over $\Q(\sqrt{5})$), and $54$ (three $D_6 \times D_6$-orbits over $\Q$) permutations respectively, proving the Marcus--de Oliveira conjecture unconditionally for $F_4, F_5, F_6$ with universal eigenvalue-independent weights.
+where $\Pi_{10} = \sum_{r=0}^9 u_r u_r^T$ is an explicit rank-$10$ rational orthogonal projector. Over all $720$ permutations $\sigma \in S_6$, $F_{Z_2}(P_\sigma) \in \{1, 5\}$ ($360$ each), giving the exact permutation floor $\min_{\Mpoly_6} F_{Z_2} = 1$ (conjectured to equal $\min_{O(6)} F_{Z_2}(O)$).
+\item \textbf{Strict Permutation-Orthogonal Separation for All $n \ge 4$:} Every $v \in \Mpoly_4$ satisfies the $4$-term simplicial facet $m_2[\{0,3\},\{0,1\}] \le m_1[2,2] + m_1[3,1] + m_2[\{0,2\},\{1,3\}]$ (certified codimension~$1$ in the $13$-dimensional polytope $\Mpoly_4$), whereas an explicit denominator-$5$ matrix $O_4 \in \SO(4) \cap \tfrac{1}{5}\Z^{4\times 4}$ violates it by $+14/625 > 0$, proving $\Mpoly_n \subsetneq \conv(\Oset_n)$ for all $n \ge 4$.
+\item \textbf{Universal Eigenvalue-Independent DFT Permutation Measures:} Despite these obstructions, the discrete Fourier matrices $F_4, F_5, F_6$ (and the real Hadamard $H_4 = I_4 - \tfrac{1}{2}J_4$) lie in $\Mpoly_n$ simultaneously across \emph{all} minor orders $k = 1,\dots,n-1$, with explicit exact probability measures supported on $8$, $20$ (affine $\AGL(1,\F_5)$ over $\Q(\sqrt{5})$), and $54$ (three coupled $D_6 \times D_6$-orbits over $\Q$) permutations respectively, proving the Marcus--de Oliveira conjecture unconditionally for $F_4, F_5, F_6$ with universal eigenvalue-independent weights.
 \end{enumerate}
-All core algebraic and combinatorial theorems are machine-checked in standalone Mathlib-free Lean~4.36.0 (\texttt{0 sorry}, \texttt{0 native\_decide}, standard Lean~4 core axioms only) and independently verified by a zero-float AST-audited SymPy suite at \url{https://github.com/lluiseriksson/marcus-oliveira-squared-minor-polytopes} (tag \texttt{v1.0.0}).
+All finite algebraic and combinatorial cores are machine-checked in standalone Mathlib-free Lean~4.36.0 (\texttt{0 sorry}, \texttt{0 native\_decide}, standard Lean~4 core axioms only) and an AST-audited zero-float SymPy suite at \url{https://github.com/lluiseriksson/marcus-oliveira-squared-minor-polytopes}.
 \end{abstract}
 
 \noindent\textbf{MSC 2020:} 15A15, 15A42, 15B10, 52B12, 20B30, 05B20.\\
@@ -106,7 +106,7 @@ Notice the immediate implication of~\eqref{eq:cauchy-binet}:
 
 For $n \le 3$, Jacobi complementarity reduces $m(U)$ entirely to $m_1(U)$, so the Birkhoff--von Neumann theorem gives $\Mpoly_n = \conv(\Oset_n) = \conv(\Uset_n)$ and settles~\eqref{eq:moc} in one line. For $n = 4$, the conjecture resisted proof for over fifty years until Dongzhe (Denzel) Zheng~\cite{Zheng2026} (October 2026) resolved $n = 4$ in two steps: first proving that $\Uset_4 \subseteq \conv(\Oset_4)$ (in fact every $m(U)$ for $U \in U(4)$ is a convex combination of $m(O_1)$ and $m(O_2)$ for two real orthogonal matrices, via Gale duality and linear series on elliptic curves), and second establishing the real orthogonal $n=4$ case.
 
-A fundamental open question immediately posed by~\cite{Zheng2026} is whether the orthogonal convex hull reduction $\Uset_n \subseteq \conv(\Oset_n)$ persists for $n \ge 5$, or whether complex unitary phases create genuinely non-orthogonal squared-minor vectors in higher dimensions. The central result of this paper answers this question definitively for all $n \ge 6$ and maps the entire polytope hierarchy~\eqref{eq:hierarchy}.
+A fundamental open question immediately posed by~\cite{Zheng2026} is whether the orthogonal convex hull reduction $\Uset_n \subseteq \conv(\Oset_n)$ persists for $n \ge 5$, or whether complex unitary phases create genuinely non-orthogonal squared-minor vectors in higher dimensions. The central result of this paper answers this question definitively for all $n \ge 6$ and maps the polytope hierarchy~\eqref{eq:hierarchy} across all dimensions (leaving $n=5$ as the unique open threshold).
 
 \subsection{Statement of Main Results}
 
@@ -153,7 +153,7 @@ To explain the remarkably rigid extremal behavior of $F_{Z_2}$ on $O(6)$ and $S_
 \begin{theorem}[Exact $\Spin(6) \cong \SU(4)$ Spectral Projector Identity]\label{thm:spin6}
 Let $Z_2 \in \{0,1\}^{15\times 15}$ be the incidence matrix of $Z_2(S_6)$ and let $\pi : \SU(4) \twoheadrightarrow \SO(6)$ be the canonical double cover acting on the $6$-dimensional real self-dual subspace of $\Lambda^2(\C^4)$. Then:
 \begin{enumerate}
-\item $Z_2$ is symmetric with exact characteristic polynomial $\det(\lambda I_{15} - Z_2) = \lambda^5(\lambda - 3)(\lambda - 2)^5(\lambda + 2)^4$; its kernel $\ker(Z_2)$ equals the $5$-dimensional standard representation $\mathbf{5}_{\mathrm{std}}$ of $S_6$.
+\item $Z_2$ is symmetric with exact characteristic polynomial $\det(\lambda I_{15} - Z_2) = \lambda^5(\lambda - 3)(\lambda - 2)^5(\lambda + 2)^4$; under the standard vertex-incidence $S_6$-action on duads ($v \mapsto B^T e_v$ where $B \in \{0,1\}^{6\times 15}$ is the vertex--edge incidence matrix of $K_6$), $\ker(Z_2) = \{B^T w : w \in \R^6,\, \sum_v w_v = 0\} \cong \mathbf{5}_{\mathrm{std}}$.
 \item Under $\Lambda^2(\R^6) \cong \mathfrak{su}(4)$, the $15$ duads correspond bijectively to the $15$ non-identity two-qubit Pauli matrices $\{H_p\}_{p=0}^{14}$, and for every $p$, the three operators $\{H_q : (Z_2)_{pq} = 1\}$ pairwise commute ($45/45$ commuting pairs), forming a maximal stabilizer triple of the generalized quadrangle $\mathrm{GQ}(2,2)$.
 \item Under $\C^4 \otimes \C^4 = \Sym^2(\C^4) \oplus \Lambda^2(\C^4) \cong \C^{10} \oplus \C^6$, the $\Lambda^2$-sector contribution to $F_{Z_2}(\pi(W))$ is identically constant and equal to $15/8$, while the $100\times 100$ symmetric-sector operator $\mathcal{K}_{\mathrm{sym}}$ satisfies
 \[
@@ -169,7 +169,7 @@ where $q_0(W),\dots,q_9(W)$ are explicit $2$-to-$4$-term holomorphic quadratic f
 \end{theorem}
 
 \begin{theorem}[Strict Separation $\Mpoly_n \subsetneq \conv(\Oset_n)$ for All $n \ge 4$]\label{thm:M4}
-Every vector $v = (m_1, m_2) \in \Mpoly_4$ satisfies the $4$-term integer facet inequality
+The polytope $\Mpoly_4$ has affine dimension $13$, and every vector $v = (m_1, m_2) \in \Mpoly_4$ satisfies the $4$-term simplicial codimension-$1$ facet inequality (tight on $13$ affinely independent permutations of $S_4$)
 \begin{equation}\label{eq:M4-facet}
 m_2[\{0,3\},\{0,1\}] \;\le\; m_1[2,2] + m_1[3,1] + m_2[\{0,2\},\{1,3\}].
 \end{equation}
@@ -196,7 +196,7 @@ Let $F_n := \frac{1}{\sqrt{n}}\bigl(e^{2\pi i r c/n}\bigr)_{0 \le r,c \le n-1} \
 Consequently, for $U \in \{H_4, F_4, F_5, F_6\}$ and \emph{arbitrary} normal spectra $(a, b)$, the Marcus--de Oliveira conjecture~\eqref{eq:moc} holds with an explicit, universal, eigenvalue-independent convex combination.
 \end{theorem}
 
-Table~\ref{tab:phase-diagram} summarizes the resulting complete dimensional phase diagram of~\eqref{eq:hierarchy}.
+Table~\ref{tab:phase-diagram} summarizes the resulting dimensional phase diagram of~\eqref{eq:hierarchy}.
 
 \begin{table}[ht]
 \centering
@@ -208,8 +208,8 @@ Table~\ref{tab:phase-diagram} summarizes the resulting complete dimensional phas
 $n$ & Hierarchy Status & Witness / Mechanism & Reference \\
 \midrule
 $2, 3$ & $\Mpoly_n = \conv(\Oset_n) = \conv(\Uset_n)$ & Birkhoff--von Neumann + Jacobi & Classical \\
-$4$ & $\Mpoly_4 \subsetneq \conv(\Oset_4) = \conv(\Uset_4)$ & $O_4 \in \SO(4)$ ($+14/625$); Zheng & Thm.~\ref{thm:M4}, \cite{Zheng2026} \\
-$5$ & $\Mpoly_5 \subsetneq \conv(\Oset_5) \stackrel{?}{=} \conv(\Uset_5)$ & $O_4 \oplus I_1$; $F_5 \in \Mpoly_5$ (Haagerup) & Thms.~\ref{thm:M4}, \ref{thm:dft}; Conj.~\ref{conj:n5} \\
+$4$ & $\Mpoly_4 \subsetneq \conv(\Oset_4) = \conv(\Uset_4)$ & $O_4 \in \SO(4)$ ($+14/625$); Zheng preprint & Thm.~\ref{thm:M4}, \cite{Zheng2026} \\
+$5$ & $\Mpoly_5 \subsetneq \conv(\Oset_5) \subseteq \conv(\Uset_5)$ (open) & $O_4 \oplus I_1$; $F_5 \in \Mpoly_5$ (Haagerup) & Thms.~\ref{thm:M4}, \ref{thm:dft}; Conj.~\ref{conj:n5} \\
 $\ge 6$ & $\Mpoly_n \subsetneq \conv(\Oset_n) \subsetneq \conv(\Uset_n)$ & Tao $S_6 \oplus I_{n-6}$, $\Out(S_6)$, $F_{Z_2}(S_6)=0$ & Thms.~\ref{thm:refutation}, \ref{thm:M4} \\
 \bottomrule
 \end{tabular}
@@ -243,7 +243,7 @@ Moreover, the diagonal action $\sigma \cdot (r, c) := (\sigma(r), \Phi(\sigma)(c
 \end{lemma}
 
 \begin{proof}
-Preservation of $Z_2(S_6)$ on the two generators $(\tau_{01}, \Phi(\tau_{01}))$ and $(c_6, \Phi(c_6))$ is checked directly over all $15 \times 15 = 225$ duad pairs (Lean theorem \texttt{gens\_valid}). Since $\tau_{01}$ and $c_6$ generate $S_6$ and $\tau_{01}$ maps to a triple transposition $\Phi(\tau_{01})$, $\Phi$ is an outer automorphism. Transitivity on all $36$ cells $(r, c) \in [6]^2$ is witnessed explicitly by $36$ words of length at most $9$ in these two generators taking $(0,0)$ to $(r,c)$ (Lean theorem \texttt{rcWord\_hits}), and the stabilizer has order $720/36 = 20$.
+First, the $15$ rows $\mathcal{F}(I) := \{J \in \mathcal{P}_2 : (I,J) \in Z_2(S_6)\}$ ($I \in \mathcal{P}_2$) are pairwise distinct $1$-factors of $K_6$, and the column action of $S_6$ on the ordered $15$-tuple of $1$-factors $(\mathcal{F}(I))_{I \in \mathcal{P}_2}$ is faithful (indeed, if $\tau \in S_6$ fixes every $1$-factor $\mathcal{F}(I)$, it fixes every edge $J \in \mathcal{P}_2$ and hence every vertex). For each $\sigma \in S_6$, there is a unique $\Phi(\sigma) \in S_6$ satisfying $\Phi(\sigma)(\mathcal{F}(I)) = \mathcal{F}(\sigma(I))$ for all $I \in \mathcal{P}_2$, verified exhaustively across all $720$ elements of $S_6$ in our zero-float SymPy audit together with the homomorphism identity $\Phi(g \circ \sigma) = \Phi(g) \circ \Phi(\sigma)$ on the generating pair $g \in \{\tau_{01}, c_6\}$ (and directly in Lean~4 on the generators as \texttt{gens\_valid}). Since $\Phi$ is a bijection and maps the single transposition $\tau_{01}$ to the triple transposition $\Phi(\tau_{01}) = (0\,1)(2\,3)(4\,5)$ (different cycle type), $\Phi \in \Out(S_6) \setminus \mathrm{Inn}(S_6)$ is an outer automorphism. Transitivity on all $36$ cells $(r, c) \in [6]^2$ is witnessed explicitly by $36$ words of length at most $9$ in these two generators taking $(0,0)$ to $(r,c)$ (Lean theorem \texttt{rcWord\_hits}), and the stabilizer has order $720/36 = 20$.
 \end{proof}
 
 \subsection{Orthogonal Support Rigidity}
@@ -321,11 +321,17 @@ B_2 &= \tfrac{1}{\sqrt{2}}(E_{02}-E_{13}),\\
 B_3 &= \tfrac{i}{\sqrt{2}}(E_{02}+E_{13}), & B_4 &= \tfrac{1}{\sqrt{2}}(E_{03}+E_{12}), &
 B_5 &= \tfrac{i}{\sqrt{2}}(E_{03}-E_{12}),
 \end{align*}
-where $E_{ab} := e_a e_b^T - e_b e_a^T$. The canonical double cover $\pi : \SU(4) \twoheadrightarrow \SO(6)$ is given by $\pi(W)_{jk} = \frac{1}{2}\Tr(B_j^* W B_k W^T)$. Its induced action on the $15$-dimensional exterior square $\Lambda^2(\R^6) \cong \mathfrak{su}(4)$ is the adjoint action $\operatorname{Ad}(W)$ on the $15$ Hermitian involutions
+where $E_{ab} := e_a e_b^T - e_b e_a^T$. The canonical double cover $\pi : \SU(4) \twoheadrightarrow \SO(6)$ is given by $\pi(W)_{jk} = \frac{1}{2}\Tr(B_j^* W B_k W^T)$. Its induced action on the $15$-dimensional exterior square $\Lambda^2(\R^6) \cong \mathfrak{su}(4)$ is realized on the $15$ Hermitian involutions
 \[
 H_{(a,b)} \;:=\; i\bigl(B_a^* B_b - B_b^* B_a\bigr) \qquad (0 \le a < b \le 5),
 \]
-satisfying $H_p^* = H_p$, $H_p^2 = I_4$, $\Tr(H_p) = 0$, and $C_2(\pi(W))_{pq} = \pm\frac{1}{4}\Tr(H_p W H_q W^*)$. Explicitly, the $15$ operators $H_p$ are signed two-qubit Pauli tensor products $\pm \sigma_\alpha \otimes \sigma_\beta$:
+satisfying $H_p^* = H_p$, $H_p^2 = I_4$, $\Tr(H_p) = 0$, and $H_p^T = \varepsilon_p H_p$ with $\varepsilon_p \in \{\pm 1\}$. Since $(W B_a W^T)^*(W B_b W^T) = \overline{W} B_a^* B_b W^T$, the exterior-square action sends $H_q \mapsto \overline{W} H_q W^T$, yielding the exact matrix entries
+\[
+C_2(\pi(W))_{pq} \;=\; \frac{1}{4}\Tr\!\bigl(H_p \overline{W} H_q W^T\bigr)
+\;=\; \frac{1}{4}\Tr\!\bigl((H_p \overline{W} H_q W^T)^T\bigr)
+\;=\; \frac{\varepsilon_p \varepsilon_q}{4}\Tr\!\bigl(H_p W H_q W^*\bigr),
+\]
+so $C_2(\pi(W))_{pq}^2 = \frac{1}{16}\Tr(H_p W H_q W^*)^2$ identically (verified in exact rational arithmetic over $\Q(i)$ on a non-diagonal $W \in \SU(4)$ in \texttt{verify\_zero\_float.py}). Explicitly, the $15$ operators $H_p$ are signed two-qubit Pauli tensor products $\pm \sigma_\alpha \otimes \sigma_\beta$:
 \begin{center}
 \small
 \begin{tabular}{@{}lllll@{}}
@@ -355,17 +361,26 @@ where $V_{10} = \Sym^2(W) \in U(10)$ and $V_6 = \pi(W) \in \SO(6)$. In the ortho
 \[
 F^{(6)}(\pi(W)) \;=\; \frac{1}{16}\sum_{p=0}^{14} \Tr\!\bigl(A_p^{(6)} V_6 (-I_6) V_6^*\bigr) \;=\; -\frac{1}{16}\sum_{p=0}^{14} (-2) \;=\; \frac{15}{8}.
 \]
-On the $10$-dimensional symmetric sector, vectorizing $V_{10} \in U(10)$ ($\|\vecop(V_{10})\|_2^2 = 10$) gives
+On the $10$-dimensional symmetric sector, ordering the orthonormal basis of $\Sym^2(\C^4)$ by the $10$ unordered pairs $\mathcal{S} = \{(0,0),(1,1),(2,2),(3,3),(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)\}$ and using column-major vectorization $\vecop(V_{10}) \in \C^{100}$ ($\|\vecop(V_{10})\|_2^2 = 10$) gives
 \[
 F^{(10)}(W) \;=\; \bigl\langle \vecop(V_{10}),\, \mathcal{K}_{\mathrm{sym}}\,\vecop(V_{10}) \bigr\rangle,
 \qquad
 \mathcal{K}_{\mathrm{sym}} \;:=\; \frac{1}{16}\sum_{(p,q) \in Z_2} \bigl(A_q^{(10)}\bigr)^T \otimes A_p^{(10)}.
 \]
-Exact rational matrix algebra in SymPy certifies that $\Pi_{10} := \frac{5}{32} I_{100} - \frac{1}{2}\mathcal{K}_{\mathrm{sym}}$ has entries solely in $\{0, \pm\tfrac{1}{4}, \pm\tfrac{1}{2}\}$ and satisfies $\Pi_{10}^T = \Pi_{10}$, $\Pi_{10}^2 = \Pi_{10}$, and $\Tr(\Pi_{10}) = 10$. Hence $\mathcal{K}_{\mathrm{sym}} = \frac{5}{16}I_{100} - 2\Pi_{10}$, and
+(Note that because $Z_2 = Z_2^T$ and each $A_p^{(10)}$ is real symmetric, $\mathcal{K}_{\mathrm{sym}}$ defines the same quadratic form under both column-major and row-major vectorization.) Exact rational matrix algebra in SymPy certifies that $\Pi_{10} := \frac{5}{32} I_{100} - \frac{1}{2}\mathcal{K}_{\mathrm{sym}}$ has entries strictly in $\{0, \pm\tfrac{1}{4}, \pm\tfrac{1}{2}\}$ and satisfies $\Pi_{10}^T = \Pi_{10}$, $\Pi_{10}^2 = \Pi_{10}$, and $\Tr(\Pi_{10}) = 10$. Hence $\mathcal{K}_{\mathrm{sym}} = \frac{5}{16}I_{100} - 2\Pi_{10}$ (spectrum $\{-27/16^{(10)}, +5/16^{(90)}\}$, trace $45/4$), and
 \[
 F_{Z_2}(\pi(W)) \;=\; \frac{15}{8} + \frac{5}{16}\cdot 10 - 2\bigl\|\Pi_{10}\vecop(V_{10})\bigr\|_F^2 \;=\; 5 - 2\bigl\|\Pi_{10}\vecop(\Sym^2 W)\bigr\|_F^2 \;\le\; 5.
 \]
-Writing $W = \begin{pmatrix}A & B\\ C & D\end{pmatrix}$ in $2\times 2$ blocks, an explicit orthonormal basis of $\operatorname{Im}(\Pi_{10})$ yields the $10$ sparse holomorphic quadratic coordinates $q_0(W),\dots,q_9(W)$:
+Moreover, $\Pi_{10} = \sum_{r=0}^9 u_r u_r^T$ decomposes explicitly into $10$ sparse orthonormal eigenmodes $u_r \in \R^{10\times 10}$ (indexed by $\mathcal{S} \times \mathcal{S}$, with $E_{\alpha,\beta}$ the $(\alpha,\beta)$ matrix unit):
+\begin{align*}
+u_0 &= \tfrac{1}{2}\bigl(E_{(0,0),(0,2)} + E_{(1,1),(0,2)} + E_{(2,2),(1,3)} + E_{(3,3),(1,3)}\bigr),\\
+u_1 &= \tfrac{1}{2}\bigl(E_{(0,0),(0,3)} - E_{(1,1),(0,3)} - E_{(2,2),(1,2)} + E_{(3,3),(1,2)}\bigr),\\
+u_2 &= \tfrac{1}{2}\bigl(E_{(0,0),(1,2)} - E_{(1,1),(1,2)} - E_{(2,2),(0,3)} + E_{(3,3),(0,3)}\bigr),\\
+u_3 &= \tfrac{1}{2}\bigl(E_{(0,0),(1,3)} + E_{(1,1),(1,3)} + E_{(2,2),(0,2)} + E_{(3,3),(0,2)}\bigr),\\
+u_4 &= \tfrac{1}{\sqrt{2}}\bigl(E_{(0,1),(0,1)} - E_{(2,3),(2,3)}\bigr), \qquad
+u_5 = \tfrac{1}{\sqrt{2}}\bigl(E_{(0,1),(2,3)} - E_{(2,3),(0,1)}\bigr),
+\end{align*}
+and $u_{6+k} = u_k^T$ ($k = 0,1,2,3$). Writing $W = \begin{pmatrix}A & B\\ C & D\end{pmatrix}$ in $2\times 2$ blocks, exact symbolic expansion in $\Q(\sqrt{2})[W_{ij}]$ (\texttt{verify\_zero\_float.py}) confirms $U_{10}^T U_{10} = I_{10}$, $U_{10} U_{10}^T = \Pi_{10}$, and $q_r(W) := \langle u_r, \Sym^2 W \rangle_F$:
 \begin{align*}
 \sqrt{2}\,q_0(W) &= W_{00}W_{02} + W_{10}W_{12} + W_{21}W_{23} + W_{31}W_{33},\\
 \sqrt{2}\,q_1(W) &= W_{00}W_{03} - W_{10}W_{13} - W_{21}W_{22} + W_{31}W_{32},\\
@@ -374,13 +389,13 @@ Writing $W = \begin{pmatrix}A & B\\ C & D\end{pmatrix}$ in $2\times 2$ blocks, a
 \sqrt{2}\,q_4(W) &= \operatorname{perm}(A) - \operatorname{perm}(D), \qquad
 \sqrt{2}\,q_5(W) = \operatorname{perm}(B) - \operatorname{perm}(C),
 \end{align*}
-with $q_6(W) = q_0(W^T)$, $q_7(W) = q_3(W^T)$, $q_8(W) = q_1(W^T)$, $q_9(W) = q_2(W^T)$. At $W = I_4$ we have $q(I_4) = 0$ ($F_{Z_2}(I_6) = 5$), while at $W_{\min} = \diag(e^{i\pi/4}, e^{i\pi/4}, e^{-i\pi/4}, e^{-i\pi/4})$ only $q_4 = \sqrt{2}\,i$ is nonzero, giving $\|q(W_{\min})\|^2 = 2$ and $F_{Z_2}(\pi(W_{\min})) = 1$.
+with $q_{6+k}(W) = q_k(W^T)$ ($k = 0,1,2,3$), establishing~\eqref{eq:spin6-id} identically for all $W \in \SU(4)$. At $W = I_4$ we have $q(I_4) = 0$ ($F_{Z_2}(I_6) = 5$), while at $W_{\min} = \diag(e^{i\pi/4}, e^{i\pi/4}, e^{-i\pi/4}, e^{-i\pi/4})$ only $q_4 = \sqrt{2}\,i$ is nonzero, giving $\|q(W_{\min})\|^2 = 2$ and $F_{Z_2}(\pi(W_{\min})) = 1$.
 
 Part~(4): Exhaustive exact evaluation over all $720$ permutations $\sigma \in S_6$ (Lean theorem \texttt{FZ2\_perm\_spectrum} and SymPy audit) confirms $F_{Z_2}(P_\sigma) \in \{1, 5\}$ with $360$ permutations at each value ($180$ even, $180$ odd).
 \end{proof}
 
 \begin{remark}[Why $\min_{O(6)} F_{Z_2}(O) = 1$ Uses $\Sym^2(\SU(4))$ Specifically]\label{rem:u10-gap}
-Over arbitrary unitaries $V \in U(10)$, $\|\Pi_{10}\vecop(V)\|_F^2$ can exceed $2$ (random sampling reaches $2.1646$). Yet across $300$ analytic Cayley descents on $O(6)$ and $45$ independent Riemannian ascents of $\|q(W)\|^2$ on $U(4)$, every global optimum achieved $\|q(W_*)\|^2 = 2.0000000000$ ($F_{Z_2}(O_*) = 1.0000000000$), with Hessian signature $(0^{(8)}, +^{(7)})$ on $\mathfrak{su}(4)$ indicating an $8$-dimensional critical submanifold of minimizers. This motivates Conjecture~\ref{conj:floor1}.
+Over arbitrary unitaries $V \in U(10)$, $\|\Pi_{10}\vecop(V)\|_F^2$ can exceed $2$ (random sampling reaches $2.1646$). Yet across exploratory analytic Cayley descents on $O(6)$ and Riemannian ascents of $\|q(W)\|^2$ on $U(4)$, no point below $F_{Z_2} = 1$ was observed. At the exact minimizer $W_{\min} = \diag(e^{i\pi/4}, e^{i\pi/4}, e^{-i\pi/4}, e^{-i\pi/4})$, the Hessian of $F_{Z_2}(\pi(W_{\min} e^{iX}))$ on $\mathfrak{su}(4)$ has signature $(0^{(10)}, +16^{(5)})$ (strictly positive on $\{ZI, IX, IY, ZX, ZY\}$ and flat along the remaining $10$ two-qubit Pauli directions), motivating Conjecture~\ref{conj:floor1}.
 \end{remark}
 
 \section{Proof of Theorem~\ref{thm:M4}: Strict Separation \texorpdfstring{$\Mpoly_n \subsetneq \conv(\Oset_n)$}{M\_n strictly in conv(O\_n)} for All \texorpdfstring{$n \ge 4$}{n >= 4}}\label{sec:M4}
@@ -391,7 +406,7 @@ To prove~\eqref{eq:M4-facet} on $\Mpoly_4$, it suffices to check all extreme poi
 \item If $\sigma(3) = 1$, then $m_1(P_\sigma)[3,1] = 1$, so the right-hand side is at least $1$.
 \item Otherwise $\sigma(3) = 0$ and $\sigma(0) = 1$, forcing $\sigma(2) \in \{2, 3\}$. If $\sigma(2) = 2$, then $m_1(P_\sigma)[2,2] = 1$; if $\sigma(2) = 3$, then $\sigma(\{0,2\}) = \{1,3\}$ so $m_2(P_\sigma)[\{0,2\},\{1,3\}] = 1$.
 \end{itemize}
-Thus the right-hand side is always at least $1$, proving~\eqref{eq:M4-facet} on $\Mpoly_4$ (Lean: \texttt{M4\_four\_term\_facet}).
+Thus the right-hand side is always at least $1$, proving~\eqref{eq:M4-facet} on $\Mpoly_4$ (Lean: \texttt{M4\_four\_term\_facet}). Exact rational linear algebra over $\Q$ (\texttt{verify\_zero\_float.py}) further computes that the $24$ vertices $\{m(P_\sigma) : \sigma \in S_4\}$ have homogeneous rank $14$ (so $\dim(\Mpoly_4) = 13$) while the $13$ tight permutations achieving equality in~\eqref{eq:M4-facet} have homogeneous rank $13$ (affine dimension $12$), proving that~\eqref{eq:M4-facet} defines a genuine simplicial codimension-$1$ facet of $\Mpoly_4$.
 
 Now consider $M_4 := 5\,O_4$ from~\eqref{eq:O4}. Direct integer multiplication gives $M_4 M_4^T = M_4^T M_4 = 25\,I_4$ and $\det M_4 = 625$ (Lean theorems \texttt{O4\_rat\_orthogonal}, \texttt{O4\_rat\_det}), so $O_4 \in \SO(4)$. Evaluating~\eqref{eq:M4-facet} on $O_4$:
 \begin{align*}
@@ -427,9 +442,9 @@ Each entry $(i,j)$ occurs in $2$ of these $8$ permutations (weight $2/8 = 1/4 = 
 \frac{5+\sqrt{5}}{50} & \text{if } \delta(I) \neq \delta(J),
 \end{cases}
 \end{align*}
-(using $\delta(I)\delta(J) \equiv \pm 1 \pmod 5 \iff \delta(I) = \delta(J)$), matching all $125$ equations identically over $\Q(\sqrt{5})$ (Lean theorem \texttt{F5\_in\_M5\_exact}).
+(using $\delta(I)\delta(J) \equiv \pm 1 \pmod 5 \iff \delta(I) = \delta(J)$), matching all $125$ equations identically over $\Q(\sqrt{5})$ (Lean theorem \texttt{F5\_in\_M5\_exact}, and independently verified directly from the $5$-th cyclotomic field $\Q[\zeta_5]/(\Phi_5(\zeta_5))$ via $\sqrt{5} = 2(\zeta_5 + \zeta_5^4) + 1$ in \texttt{verify\_zero\_float.py}).
 
-\textbf{(4) $F_6 \in \Mpoly_6$:} The dihedral symmetry group $D_6 \times D_6$ acts on $S_6$ by $(x \mapsto \pm \sigma(\pm x + a) + b \bmod 6)$, leaving $m(F_6)$ invariant. Consider the three orbits $\mathcal{O}_1, \mathcal{O}_2, \mathcal{O}_3$ generated by
+\textbf{(4) $F_6 \in \Mpoly_6$:} The coupled dihedral action $(s, a, b) \in \{\pm 1\} \times \Z_6 \times \Z_6$ acts on $S_6$ by $(x \mapsto s\,\sigma(s x + a) + b \bmod 6)$, leaving $m(F_6)$ invariant. Consider the three orbits $\mathcal{O}_1, \mathcal{O}_2, \mathcal{O}_3$ generated by
 \begin{align*}
 \sigma_1 &= [0,1,4,5,2,3]\;(|\mathcal{O}_1|=12),\quad
 \sigma_2 = [0,2,4,1,5,3]\;(|\mathcal{O}_2|=36),\\
@@ -440,10 +455,10 @@ Assigning weights $1/72$ on $\mathcal{O}_1$, $1/48$ on $\mathcal{O}_2$, and $1/7
 
 \section{Computational Landscape, Open Conjectures, and Verification Audit}\label{sec:conjectures}
 
-Our exploratory probes on the remaining regimes reveal three sharp open problems alongside an important sanity check on the Marcus--de Oliveira conjecture itself:
+Our exploratory floating-point computational probes (reproducible via \texttt{scripts/exploratory\_probes.py}, strictly separated from our exact proofs and zero-float audit) reveal three sharp open problems alongside an important sanity check on the Marcus--de Oliveira conjecture itself:
 \begin{itemize}
 \item \textbf{Sanity Check on MOC for Tao's $S_6$:} Across $150$ pairs of normal spectra $(a, b)$ (Gaussian, unit-circle, and perturbed cube roots of unity), $\det(\diag(a) + S_6 \diag(b) S_6^*)$ always lay inside $\conv\{z_\sigma\}$ to numerical tolerance $3.11\times 10^{-15}$. Thus $S_6$ refutes the \emph{eigenvalue-independent orthogonal hull reduction} $\Uset_6 \subseteq \conv(\Oset_6)$ without refuting MOC itself, proving that any resolution of MOC in dimension $n \ge 6$ must go beyond eigenvalue-independent orthogonal mixtures.
-\item \textbf{Dimension $n = 5$ Threshold:} By Haagerup's classification~\cite{Haagerup1996}, $F_5$ is the unique $5\times 5$ complex Hadamard matrix up to equivalence, and Theorem~\ref{thm:dft} places $F_5$ inside $\Mpoly_5 \subset \conv(\Oset_5)$. Moreover, $13$ diverse structured and random complex $U(5)$ candidates (Haar, Takagi-phased, symmetric Takagi, asymmetric circulant, rotated $F_3 \oplus H_2$, rotated $F_4 \oplus I_1$) all fell inside $\conv(\Oset_5)$ to $10^{-11}$--$10^{-14}$ under an exact cutting-plane oracle, and direct Hahn--Banach minimax ascent on $n=5$ observed gap $\le 10^{-5}$. This sharpens the threshold question:
+\item \textbf{Dimension $n = 5$ Threshold:} By Haagerup's classification~\cite{Haagerup1996}, $F_5$ is the unique $5\times 5$ complex Hadamard matrix up to equivalence, and Theorem~\ref{thm:dft} proves $F_5 \in \Mpoly_5 \subset \conv(\Oset_5)$. Exploratory floating-point cutting-plane tests on structured and random $U(5)$ matrices observed no violation of $\Uset_5 \subseteq \conv(\Oset_5)$, sharpening the open threshold question:
 \end{itemize}
 
 \begin{conjecture}[Dimension-$5$ Orthogonal Hull Threshold]\label{conj:n5}
@@ -451,43 +466,43 @@ Does $\Uset_5 \subseteq \conv(\Oset_5)$ hold (making $n = 6$, the unique dimensi
 \end{conjecture}
 
 \begin{conjecture}[Exact Orthogonal Floor of $F_{Z_2}$]\label{conj:floor1}
-For every $O \in O(6)$, $F_{Z_2}(O) \ge 1$; equivalently, for every $W \in U(4)$, $\bigl\|\Pi_{10}\vecop(\Sym^2 W)\bigr\|_F^2 \le 2$, with equality on an $8$-dimensional submanifold of $\SU(4)$.
+For every $O \in O(6)$, $F_{Z_2}(O) \ge 1$; equivalently, for every $W \in U(4)$, $\bigl\|\Pi_{10}\vecop(\Sym^2 W)\bigr\|_F^2 \le 2$.
 \end{conjecture}
 
 \begin{conjecture}[Universal DFT Polytope Conjecture]\label{conj:dft}
-For every integer $n \ge 1$, the discrete Fourier transform matrix satisfies $m(F_n) \in \Mpoly_n$ simultaneously across all minor orders $k = 1,\dots,n-1$. (In addition to our exact proofs for $n \le 6$, an exact-tolerance HiGHS linear program confirms $m(F_7) \in \Mpoly_7$ across all $1{,}715$ equations $k=1,2,3$ with residual $3.06\times 10^{-14}$ and support size $429$.)
+For every integer $n \ge 1$, the discrete Fourier transform matrix satisfies $m(F_n) \in \Mpoly_n$ simultaneously across all minor orders $k = 1,\dots,n-1$. (Beyond our exact proofs for $n \le 6$, an exploratory floating-point HiGHS linear program in \texttt{scripts/exploratory\_probes.py} finds a feasible numerical weight vector for $m(F_7)$ across all $1{,}715$ equations $k=1,2,3$ with max residual $3.06\times 10^{-14}$ and support size $429$.)
 \end{conjecture}
 
 \subsection{Machine-Checked Lean~4.36.0 and Zero-Float SymPy Verification}
 
-All artifacts are released under the MIT license at \url{https://github.com/lluiseriksson/marcus-oliveira-squared-minor-polytopes} (tag \texttt{v1.0.0}). Table~\ref{tab:lean-audit} summarizes the $21$ audited Lean~4.36.0 theorems compiled with \texttt{-DwarningAsError=true}, zero \texttt{sorry}, zero \texttt{native\_decide} (\texttt{Lean.ofReduceBool}), and standard Lean~4 core axioms only (\texttt{[]}, \texttt{[propext]}, or \texttt{[propext, Classical.choice, Quot.sound]}), paired with the AST-audited zero-float SymPy suite (\texttt{6/6 pytest} passed).
+All artifacts are released under the MIT license at \url{https://github.com/lluiseriksson/marcus-oliveira-squared-minor-polytopes}. Table~\ref{tab:lean-audit} maps the exact $21$ audited Lean~4.36.0 theorems (\texttt{-DwarningAsError=true}, zero \texttt{sorry}, zero \texttt{native\_decide}, standard core axioms only: \texttt{[]}, \texttt{[propext]}, or \texttt{[propext, Classical.choice, Quot.sound]}) and the AST-audited zero-float SymPy suite (\texttt{6/6 pytest} passed). Topological compactness of $O(6)$, Hahn--Banach separation, and block-diagonal lifting ($n \ge 6$, $n \ge 4$) are proved analytically in Sections~\ref{sec:proof-thm1} and~\ref{sec:M4}; exploratory floating-point probes are isolated in \texttt{scripts/exploratory\_probes.py}.
 
 \begin{table}[ht]
 \centering
-\caption{Summary of formally verified Lean~4.36.0 theorems (\texttt{MarcusOliveira}) and exact SymPy tests.}\label{tab:lean-audit}
+\caption{Exact audit of formally verified Lean~4.36.0 theorems (\texttt{MarcusOliveira}) and zero-float SymPy tests.}\label{tab:lean-audit}
 \smallskip
 \scriptsize
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}lll@{}}
 \toprule
-Lean~4 Theorem / Module & Certified Mathematical Statement & Axioms \\
+Lean~4 Theorem / Suite & Certified Mathematical Statement & Axioms / Status \\
 \midrule
 \texttt{tao\_S6\_unitary}, \texttt{Z2\_card\_45} & $S_6 S_6^* = I_6$ over $\Z[\omega]$; $|Z_2(S_6)| = 45$ & None (\texttt{[]}) \\
-\texttt{tao\_S6\_Z2\_vanishes}, \texttt{nonZ2\_norm\_three} & $|\det S_6[I,J]|^2 = 0$ on $Z_2$, $1/12$ on $Z_2^c$ & Core only \\
+\texttt{tao\_S6\_Z2\_vanishes}, \texttt{tao\_S6\_nonZ2\_norm\_three} & $|\det S_6[I,J]|^2 = 0$ on $Z_2$, $1/12$ on $Z_2^c$ & Core only \\
 \texttt{FZ2\_perm\_spectrum} & $\forall \sigma \in S_6$, $F_{Z_2}(P_\sigma) \in \{1, 5\}$ ($360/360$) & None (\texttt{[]}) \\
 \texttt{orth\_support\_must\_be\_full} & Orthogonality + $Z_2$ support law $\implies S = J_6$ & Core only \\
-\texttt{cyclotomic\_rigidity\_full\_support} & Full support + $Z_2 \implies \rank(A)=1$ over real field & \texttt{[propext]} \\
+\texttt{cyclotomic\_rigidity\_full\_support}, \texttt{rank\_one\_not\_orthogonal} & Full support + $Z_2 \implies \rank(A)=1$ (contradiction) & \texttt{[propext]} \\
 \texttt{no\_orthogonal\_vanishes\_on\_Z2} & Thm.~\ref{thm:refutation}: $\nexists O \in O(6,F)$ vanishing on $Z_2$ & Core only \\
-\texttt{M4\_four\_term\_facet}, \texttt{O4\_rat\_violates\_M4\_facet} & Thm.~\ref{thm:M4}: $O_4 \in \SO(4)$ violates $\Mpoly_4$ by $+14/625$ & None (\texttt{[]}) \\
-\texttt{H4}, \texttt{F4}, \texttt{F5}, \texttt{F6\_in\_M6\_exact} & Thm.~\ref{thm:dft}: all $52, 52, 125, 661$ equations exact & Core only \\
-\texttt{Z2\_minpoly\_zero}, \texttt{annihilates\_5std}, \texttt{pauli\_45} & Thm.~\ref{thm:spin6}: $Z_2$ spectrum, $\ker=\mathbf{5}_{\mathrm{std}}$, $45/45$ Paulis & Core only \\
-\texttt{tests/test\_marcus\_oliveira.py} & AST 0-float/0-\texttt{/} audit + exact $\Pi_{10}$ over $\Q$ & \texttt{6/6 pytest} PASS \\
+\texttt{M4\_four\_term\_facet}, \texttt{O4\_rat\_orthogonal/det/violates\_M4\_facet} & Thm.~\ref{thm:M4}: $O_4 \in \SO(4)$ violates $\Mpoly_4$ by $+14/625$ & Core / \texttt{[]} \\
+\texttt{H4\_in\_M4\_exact}, \texttt{F4\_in\_M4\_exact}, \texttt{F5\_in\_M5\_exact}, \texttt{F6\_in\_M6\_exact} & Thm.~\ref{thm:dft}: all $52, 52, 125, 661$ equations exact & Core only \\
+\texttt{Z2\_symmetric}, \texttt{Z2\_minpoly\_zero}, \texttt{Z2\_annihilates\_5std}, \texttt{pauli\_45\_commute} & Thm.~\ref{thm:spin6}: $Z_2$ minpoly, $\ker=\mathbf{5}_{\mathrm{std}}$, $45/45$ Paulis & Core only \\
+\texttt{tests/test\_marcus\_oliveira.py} & AST 0-float/0-\texttt{/} audit + charpoly + $\Pi_{10}=U_{10}U_{10}^T$ + $\Out(S_6)$ + facet rank & \texttt{6/6 pytest} PASS \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \paragraph{AI Assistance and Licensing Disclosure.}
-This research was directed by Lluis Eriksson with computational exploration, algebraic simplification, Lean~4 formalization, and manuscript drafting assisted by Google Antigravity. Every mathematical claim is independently verified by the standalone Lean~4.36.0 proof kernel and zero-float SymPy suite. The manuscript is licensed under CC-BY-4.0 and all code/Lean artifacts under the MIT License.
+This research was directed by Lluis Eriksson with computational exploration, algebraic simplification, Lean~4 formalization, and manuscript drafting assisted by Google Antigravity. All finite algebraic and combinatorial cores are independently machine-checked by the standalone Lean~4.36.0 proof kernel and the AST-audited zero-float SymPy suite; analytic steps (compactness, linear separation, and block-diagonal lifting) are proved in Sections~\ref{sec:proof-thm1} and~\ref{sec:M4}. The manuscript is licensed under CC-BY-4.0 and all code/Lean artifacts under the MIT License.
 
 \begin{thebibliography}{9}
 
