@@ -126,7 +126,120 @@ def probe_F7_lp():
     return res.success, max_resid, supp
 
 
+def enumerate_37_invertible_supports():
+    """Exact pure-Python backtracking enumeration of all 6x6 binary supports satisfying (S3) + permutation transversal."""
+    idx2 = list(itertools.combinations(range(6), 2))
+    z2_constraints = []
+    for i1, i2 in idx2:
+        for j1, j2 in idx2:
+            if (int(E_S6[i1, j1]) + int(E_S6[i2, j2]) - int(E_S6[i1, j2]) - int(E_S6[i2, j1])) % 3 == 0:
+                z2_constraints.append((i1 * 6 + j1, i2 * 6 + j2, i1 * 6 + j2, i2 * 6 + j1))
+
+    # Build adjacency from each cell to constraints involving it
+    cell_cons = [[] for _ in range(36)]
+    for ci, tup in enumerate(z2_constraints):
+        for cell in tup:
+            cell_cons[cell].append(ci)
+
+    def propagate(state, trail):
+        q = list(trail)
+        while q:
+            cell = q.pop()
+            for ci in cell_cons[cell]:
+                a, b, c, d = z2_constraints[ci]
+                va, vb, vc, vd = state[a], state[b], state[c], state[d]
+                # (a & b) <=> (c & d): forbidden if one side is (1,1) and other has 0; forced if (1,1) and (1,None)
+                if va == 1 and vb == 1:
+                    if vc == 0 or vd == 0:
+                        return False
+                    if vc is None:
+                        state[c] = 1
+                        q.append(c)
+                    if vd is None:
+                        state[d] = 1
+                        q.append(d)
+                elif vc == 1 and vd == 1:
+                    if va == 0 or vb == 0:
+                        return False
+                    if va is None:
+                        state[a] = 1
+                        q.append(a)
+                    if vb is None:
+                        state[b] = 1
+                        q.append(b)
+                elif (va == 0 or vb == 0) and (vc == 1 and vd is None):
+                    state[d] = 0
+                    q.append(d)
+                elif (va == 0 or vb == 0) and (vd == 1 and vc is None):
+                    state[c] = 0
+                    q.append(c)
+                elif (vc == 0 or vd == 0) and (va == 1 and vb is None):
+                    state[b] = 0
+                    q.append(b)
+                elif (vc == 0 or vd == 0) and (vb == 1 and va is None):
+                    state[a] = 0
+                    q.append(a)
+        return True
+
+    def has_perm_transversal(st):
+        # Backtracking bipartite matching on 6x6
+        used = [False] * 6
+        def dfs(r):
+            if r == 6:
+                return True
+            for c in range(6):
+                if st[r * 6 + c] == 1 and not used[c]:
+                    used[c] = True
+                    if dfs(r + 1):
+                        return True
+                    used[c] = False
+            return False
+        return dfs(0)
+
+    sols = []
+    def solve(state):
+        try:
+            idx = state.index(None)
+        except ValueError:
+            if has_perm_transversal(state):
+                sols.append(tuple(state))
+            return
+        for val in (1, 0):
+            nxt = list(state)
+            nxt[idx] = val
+            if propagate(nxt, [idx]):
+                solve(nxt)
+
+    solve([None] * 36)
+    full_cnt = sum(1 for s in sols if sum(s) == 36)
+    arrow_cnt = sum(1 for s in sols if sum(s) == 16)
+    return len(sols), full_cnt, arrow_cnt
+
+
+def verify_O10_max_witness():
+    """Verify V0 = sqrt(2)*(u_0 + u_1 + u_6 + u_7 + u_4) in O(10) attains ||Pi_10 vec(V0)||_F^2 = 10."""
+    sym_pairs = [(0, 0), (1, 1), (2, 2), (3, 3), (0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]
+    sp_idx = {p: i for i, p in enumerate(sym_pairs)}
+    s2 = np.sqrt(2.0)
+    def mkM(entries):
+        M = np.zeros((10, 10))
+        for rp, cp, val in entries:
+            M[sp_idx[rp], sp_idx[cp]] = val
+        return M
+    u0 = mkM([((0, 0), (0, 2), 0.5), ((1, 1), (0, 2), 0.5), ((2, 2), (1, 3), 0.5), ((3, 3), (1, 3), 0.5)])
+    u1 = mkM([((0, 0), (0, 3), 0.5), ((1, 1), (0, 3), -0.5), ((2, 2), (1, 2), -0.5), ((3, 3), (1, 2), 0.5)])
+    u4 = mkM([((0, 1), (0, 1), 1.0 / s2), ((2, 3), (2, 3), -1.0 / s2)])
+    V0 = s2 * (u0 + u1 + u0.T + u1.T + u4)
+    err = float(np.max(np.abs(V0.T @ V0 - np.eye(10))))
+    norm_sq = float(np.sum(V0 * V0))
+    return err, norm_sq
+
+
 if __name__ == "__main__":
+    tot, n_full, n_arrow = enumerate_37_invertible_supports()
+    print(f"Exact invertible supports under (S3): total={tot} (full={n_full}, arrowhead={n_arrow})")
+    o10_err, o10_norm = verify_O10_max_witness()
+    print(f"O(10) witness V0 in im(Pi_10): orth_err={o10_err:.2e}, ||Pi_10 vec(V0)||_F^2={o10_norm:.6f}")
     esc = probe_moc_on_tao_S6()
     print(f"MOC sanity check on Tao's S_6 (150 trials): max_escape = {esc:.3e}")
     f0, eigs = probe_F_Z2_hessian_at_Wmin()
