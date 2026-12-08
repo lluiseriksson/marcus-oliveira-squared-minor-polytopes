@@ -33,7 +33,6 @@
 \DeclareMathOperator{\rank}{rank}
 \DeclareMathOperator{\Tr}{Tr}
 \DeclareMathOperator{\Sym}{Sym}
-\DeclareMathOperator{\Aut}{Aut}
 \DeclareMathOperator{\Out}{Out}
 \DeclareMathOperator{\Aut}{Aut}
 \DeclareMathOperator{\AGL}{AGL}
@@ -347,7 +346,7 @@ Inspecting each row $p$ of $Z_2(S_6)$, all three Pauli operators $\{H_q : (Z_2)_
 \subsection{The \texorpdfstring{$\Sym^2(\C^4) \oplus \Lambda^2(\C^4)$}{Sym\textasciicircum 2(C\textasciicircum 4) + Lambda\textasciicircum 2(C\textasciicircum 4)} Splitting and Rank-\texorpdfstring{$10$}{10} Projector \texorpdfstring{$\Pi_{10}$}{Pi\_10}}
 
 \begin{proof}[Proof of Theorem~\ref{thm:spin6}]
-Part~(1): Symmetry $Z_2 = Z_2^T$ and the minimal polynomial $Z_2^4 - 3Z_2^3 - 4Z_2^2 + 12Z_2 = 0$ are verified directly over $\Z$ (Lean theorems \texttt{Z2\_symmetric}, \texttt{Z2\_minpoly\_zero}), while the full characteristic polynomial $\lambda^5(\lambda-3)(\lambda-2)^5(\lambda+2)^4$ is certified over $\Z[\lambda]$ in SymPy. For each vertex $v \in [6]$, every $1$-factor $\mathcal{F}(I)$ covers $v$ in exactly one edge, so $\sum_{q : v \in J_q} (Z_2)_{pq} = 1$ for all $p$ (Lean theorem \texttt{Z2\_annihilates\_5std}); hence $Z_2 B^T w = (\sum_v w_v)\mathbf{1}_{15} = 0$ for every $w \perp \mathbf{1}_6$, proving $\ker(Z_2) = \mathbf{5}_{\mathrm{std}}$.
+Part~(1): Symmetry $Z_2 = Z_2^T$ and the minimal polynomial $Z_2^4 - 3Z_2^3 - 4Z_2^2 + 12Z_2 = 0$ are verified directly over $\Z$ (Lean theorems \texttt{Z2\_symmetric}, \texttt{Z2\_minpoly\_zero}), while the full characteristic polynomial $\lambda^5(\lambda-3)(\lambda-2)^5(\lambda+2)^4$ is certified over $\Z[\lambda]$ in SymPy. For each vertex $v \in [6]$, every $1$-factor $\mathcal{F}(I)$ covers $v$ in exactly one edge, so $\sum_{q : v \in J_q} (Z_2)_{pq} = 1$ for all $p$ (Lean theorem \texttt{Z2\_annihilates\_5std}); hence $Z_2 B^T w = (\sum_v w_v)\mathbf{1}_{15} = 0$ for every $w \perp \mathbf{1}_6$. Moreover, $B B^T = 5 I_6 + J_6$ has eigenvalue $5 \neq 0$ on $\mathbf{1}_6^\perp$, so $B^T$ is injective on $\mathbf{1}_6^\perp$ and $\dim\{B^T w : w \perp \mathbf{1}_6\} = 5 = \dim\ker(Z_2)$ (from the characteristic polynomial), proving equality $\ker(Z_2) = \mathbf{5}_{\mathrm{std}}$.
 
 Part~(2) follows from the explicit Pauli identification above.
 
@@ -397,7 +396,7 @@ Part~(4): Exhaustive exact evaluation over all $720$ permutations $\sigma \in S_
 \end{proof}
 
 \begin{remark}[Why $\min_{O(6)} F_{Z_2}(O) = 1$ Uses $\Sym^2(\SU(4))$ Specifically]\label{rem:u10-gap}
-Over arbitrary unitaries $V \in U(10)$, $\|\Pi_{10}\vecop(V)\|_F^2$ easily exceeds $2$: indeed, the explicit real orthogonal matrix $V_0 := \sqrt{2}(u_0 + u_1 + u_6 + u_7 + u_4) \in O(10) \subset U(10)$ satisfies $V_0^T V_0 = I_{10}$ and lies entirely in $\operatorname{Im}(\Pi_{10})$, attaining the global $U(10)$ maximum $\|\Pi_{10}\vecop(V_0)\|_F^2 = 10$ (checked in \texttt{scripts/exploratory\_probes.py}). Yet across exploratory numerical Cayley/Riemannian descents on $O(6)$ and $U(4)$ (unarchived preliminary searches), no point below $F_{Z_2} = 1$ was observed. At the exact minimizer $W_{\min} = \diag(e^{i\pi/4}, e^{i\pi/4}, e^{-i\pi/4}, e^{-i\pi/4})$, along $X = t\,ZI$ one has $q_4(W_{\min} e^{it\,ZI}) = \sqrt{2}\,i\cos(2t)$ and $F_{Z_2} = 5 - 4\cos^2(2t) = 1 + 16t^2 + O(t^4)$ (second derivative $+32$), and across the $15$ Hermitian Pauli generators $\{\sigma_\alpha \otimes \sigma_\beta\} \setminus \{II\}$ of $i\mathfrak{su}(4)$ the Hessian of $F_{Z_2}(\pi(W_{\min} e^{iX}))$ has exact signature $(0^{(10)}, +32^{(5)})$ (strictly positive on $\{ZI, IX, IY, ZX, ZY\}$ and flat along the remaining $10$ Pauli directions), motivating Conjecture~\ref{conj:floor1}.
+Over arbitrary unitaries $V \in U(10)$, $\|\Pi_{10}\vecop(V)\|_F^2$ easily exceeds $2$: indeed, the explicit real orthogonal matrix $V_0 := \sqrt{2}(u_0 + u_1 + u_6 + u_7 + u_4) \in O(10) \subset U(10)$ satisfies $V_0^T V_0 = I_{10}$ and lies entirely in $\operatorname{Im}(\Pi_{10})$, attaining the global $U(10)$ maximum $\|\Pi_{10}\vecop(V_0)\|_F^2 = 10$ (checked in \texttt{scripts/exploratory\_probes.py}). Yet across exploratory numerical Cayley/Riemannian descents on $O(6)$ and $U(4)$ (unarchived preliminary searches), no point below $F_{Z_2} = 1$ was observed. At the point $W_{\min} = \diag(e^{i\pi/4}, e^{i\pi/4}, e^{-i\pi/4}, e^{-i\pi/4})$ (where $F_{Z_2}(\pi(W_{\min})) = 1$), along $X = t\,ZI$ one has $q_4(W_{\min} e^{it\,ZI}) = \sqrt{2}\,i\cos(2t)$ and $F_{Z_2} = 5 - 4\cos^2(2t) = 1 + 16t^2 + O(t^4)$ (second derivative $+32$), and across the $15$ Hermitian Pauli generators $\{\sigma_\alpha \otimes \sigma_\beta\} \setminus \{II\}$ of $i\mathfrak{su}(4)$ the Hessian of $F_{Z_2}(\pi(W_{\min} e^{iX}))$ has exact signature $(0^{(10)}, +32^{(5)})$ (strictly positive on $\{ZI, IX, IY, ZX, ZY\}$ and flat along the remaining $10$ Pauli directions), motivating Conjecture~\ref{conj:floor1}.
 \end{remark}
 
 \section{Proof of Theorem~\ref{thm:M4}: Strict Separation \texorpdfstring{$\Mpoly_n \subsetneq \conv(\Oset_n)$}{M\_n strictly in conv(O\_n)} for All \texorpdfstring{$n \ge 4$}{n >= 4}}\label{sec:M4}
