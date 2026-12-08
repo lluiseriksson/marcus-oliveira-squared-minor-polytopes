@@ -1,6 +1,6 @@
 /-
   MarcusOliveira.SupportCert
-  Kernel-verified flat-bytecode DPLL refutation (0 sorry, 0 native_decide, 0 Classical.choice)
+  Kernel-verified flat-bytecode DPLL refutation (0 sorry, 0 native_decide, standard core axioms only)
   proving Orthogonal Support Uniqueness for the 45 duad-syntheme pairs Z2(S_6).
 -/
 namespace MarcusOliveira
@@ -670,7 +670,7 @@ theorem orthZ2_pullback_word (w : List Bool) : ∀ S, OrthZ2Support S →
     intro S hS
     exact ih (fun i j => S (genL g i) (genR g j)) (orthZ2_pullback_gen g S hS)
 
-/-- MAIN SUPPORT RIGIDITY THEOREM (0 sorry, 0 native_decide, 0 Classical.choice):
+/-- MAIN SUPPORT RIGIDITY THEOREM (0 sorry, 0 native_decide, standard core axioms only):
     Every 6x6 Boolean matrix satisfying row/col nonzeroness, no single-overlap orthogonality,
     and the 45 duad-syntheme Z2(S_6) support equations MUST have full support. -/
 theorem orth_support_must_be_full (S : Nat → Nat → Bool) (hS : OrthZ2Support S) :

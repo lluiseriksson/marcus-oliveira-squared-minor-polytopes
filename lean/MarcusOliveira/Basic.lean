@@ -1,6 +1,6 @@
 /-
   MarcusOliveira.Basic
-  Standalone Mathlib-free Lean 4.36.0 formalization (0 sorry, 0 native_decide, 0 Classical.choice)
+  Standalone Mathlib-free Lean 4.36.0 formalization (0 sorry, 0 native_decide, standard core axioms only)
   of the Squared-Minor Polytope Hierarchy for the Marcus-de Oliveira Conjecture:
     1. Tao's isolated 6x6 complex Hadamard matrix S_6 over Z[omega] & exact Z2(S_6) vanishing
     2. Exact Out(S_6) equivariance and permutation spectrum F_{Z2}(P_sigma) in {1, 5} (360/360)
@@ -491,7 +491,7 @@ private theorem exists_lt6_of_not_all_false (P : Nat → Bool)
 
 /-- MAIN THEOREM 1 (Unconditional Formal Refutation of U_6 subseteq conv(O_6) over any formally real field F):
     NO 6x6 orthogonal matrix O over F vanishes on the 45 duad-syntheme 2x2 minors Z2(S_6).
-    Purely constructive: 0 sorry, 0 native_decide, 0 Classical.choice! -/
+    Zero sorry, zero native_decide, standard Lean 4 core axioms only! -/
 theorem no_orthogonal_vanishes_on_Z2 (O : Nat → Nat → F)
     (horth : IsOrth6 O)
     (hz2 : ∀ i1 i2 j1 j2, Z2_pred i1 i2 j1 j2 = true → det2F O i1 i2 j1 j2) : False := by

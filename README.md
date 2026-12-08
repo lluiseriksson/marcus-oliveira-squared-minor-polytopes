@@ -14,7 +14,7 @@ underlying the **Marcus–de Oliveira Conjecture (1973/1982)** and Dongzhe Zheng
    $$F_{Z_2}(O(W)) = 5 - 2\bigl\|\Pi_{10}\operatorname{vec}(\mathrm{Sym}^2 W)\bigr\|_F^2 \le 5$$
    for an explicit rational rank-$10$ orthogonal projector $\Pi_{10}$. Over all $720$ permutations $\sigma \in S_6$, $F_{Z_2}(P_\sigma) \in \{1, 5\}$ ($360/360$ split).
 3. **Theorem 3 (Strict Separation $\mathcal{M}_n \subsetneq \operatorname{conv}(\mathcal{O}_n)$ for all $n \ge 4$):** The exact 4-term facet $m_2[\{0,3\},\{0,1\}] \le m_1[2,2] + m_1[3,1] + m_2[\{0,2\},\{1,3\}]$ holds on $\mathcal{M}_4$ and is violated by a denominator-$5$ matrix $O_4 \in \mathrm{SO}(4)$ by exact margin $+14/625$.
-4. **Theorem 4 (Universal Eigenvalue-Independent DFT Permutation Measures):** Explicit exact permutation convex combinations certify $m(U) \in \mathcal{M}_n$ across *all* minor orders $k = 1,\dots,n-1$ simultaneously for $H_4 = I_4 - \frac{1}{2}J_4$, $F_4$, $F_5$ (over $\mathbb{Q}(\sqrt{5})$ on $\mathrm{AGL}(1,\mathbb{F}_5)$), and $F_6$ (54 permutations in 3 $D_6 \times D_6$-orbits, all $661$ equations exact over $\mathbb{Q}$).
+4. **Theorem 4 (Universal Eigenvalue-Independent DFT Permutation Measures):** Explicit exact permutation convex combinations certify $m(U) \in \mathcal{M}_n$ across *all* minor orders $k = 1,\dots,n-1$ simultaneously for $H_4 = I_4 - \frac{1}{2}J_4$, $F_4$, $F_5$ (over $\mathbb{Q}(\sqrt{5})$ on $\mathrm{AGL}(1,\mathbb{F}_5)$), and $F_6$ (54 permutations in 3 orbits of the index-$2$ coupled dihedral subgroup of $D_6 \times D_6$, all $661$ equations exact over $\mathbb{Q}$).
 
 ## Repository Layout
 

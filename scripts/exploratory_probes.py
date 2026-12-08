@@ -10,8 +10,7 @@ S_6, F_7 HiGHS linear program, and Riemannian/Hessian exploration of Conjecture 
 
 import itertools
 import numpy as np
-from scipy.optimize import linprog, minimize
-from scipy.spatial import ConvexHull
+from scipy.optimize import linprog
 
 
 E_S6 = np.array([
@@ -22,6 +21,25 @@ E_S6 = np.array([
     [0, 2, 2, 1, 0, 1],
     [0, 2, 1, 2, 1, 0],
 ])
+
+
+def convex_hull_escape_lp(target: complex, zs: np.ndarray) -> float:
+    """Compute min_{lam in Delta} ||sum lam_i z_i - target||_1 via HiGHS LP (handles collinear points)."""
+    n = len(zs)
+    # Variables: [lam_0..lam_{n-1}, e_re+, e_re-, e_im+, e_im-]
+    c = np.zeros(n + 4)
+    c[n:] = 1.0
+    A_eq = np.zeros((3, n + 4))
+    A_eq[0, :n] = 1.0
+    A_eq[1, :n] = zs.real
+    A_eq[1, n] = 1.0
+    A_eq[1, n + 1] = -1.0
+    A_eq[2, :n] = zs.imag
+    A_eq[2, n + 2] = 1.0
+    A_eq[2, n + 3] = -1.0
+    b_eq = np.array([1.0, target.real, target.imag])
+    res = linprog(c, A_eq=A_eq, b_eq=b_eq, bounds=(0.0, None), method="highs")
+    return float(res.fun) if res.success else float("inf")
 
 
 def probe_moc_on_tao_S6(n_trials: int = 150, seed: int = 42) -> float:
@@ -43,16 +61,13 @@ def probe_moc_on_tao_S6(n_trials: int = 150, seed: int = 42) -> float:
             b = omega ** rng.integers(0, 3, size=6) + 0.05 * (rng.normal(size=6) + 1j * rng.normal(size=6))
         target = np.linalg.det(np.diag(a) + S6 @ np.diag(b) @ S6.conj().T)
         zs = np.array([np.prod(a + b[list(p)]) for p in perms])
-        pts = np.column_stack([zs.real, zs.imag])
-        hull = ConvexHull(pts)
-        # Signed distance outside hull (<= 0 means inside)
-        d = np.max(hull.equations[:, 0] * target.real + hull.equations[:, 1] * target.imag + hull.equations[:, 2])
-        max_escape = max(max_escape, float(d))
+        d = convex_hull_escape_lp(target, zs)
+        max_escape = max(max_escape, d)
     return max_escape
 
 
 def probe_F_Z2_hessian_at_Wmin():
-    """Verify F_{Z2}(pi(W_min)) = 1 and Hessian signature (0^(10), +16^(5)) on su(4)."""
+    """Verify F_{Z2}(pi(W_min)) = 1 and Hessian signature (0^(10), +32^(5)) on unnormalized Pauli basis of su(4)."""
     def q_vec(W):
         A, B, C, D = W[:2, :2], W[:2, 2:], W[2:, :2], W[2:, 2:]
         def q0123(M):
